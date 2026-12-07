@@ -1,5 +1,15 @@
 # iPhone Lockscreen Tool
 
+![HTML5](https://img.shields.io/badge/html5-single--file-E34F26?logo=html5&logoColor=white)
+![JavaScript](https://img.shields.io/badge/javascript-vanilla-F7DF1E?logo=javascript&logoColor=white)
+![iOS](https://img.shields.io/badge/iPhone-14_models-007AFF?logo=apple&logoColor=white)
+![Safari](https://img.shields.io/badge/browser-local_only-0FB5EE?logo=safari&logoColor=white)
+<br>
+![License](https://img.shields.io/badge/License-MIT-9e9e9e)
+![Privacy](https://img.shields.io/badge/Privacy-100%25_On--Device-1B4F72)
+![Export](https://img.shields.io/badge/Export-Native_JPG_%26_ZIP-1B4F72)
+![Tests](https://img.shields.io/badge/Self--Check-Built--In_Tests-1B4F72)
+
 Resize any image to an exact iPhone lockscreen wallpaper — no cropping guesswork, no black bars, no spaces.
 
 Everything runs locally in your browser. Your images are never uploaded anywhere.

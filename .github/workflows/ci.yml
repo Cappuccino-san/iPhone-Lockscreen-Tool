@@ -1,0 +1,50 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Verify HTML, JS & Repo Hygiene
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Verify required repository files
+        run: |
+          test -f iphone-lockscreen-tool.html
+          test -f README.md
+          test -f LICENSE
+          test -f SECURITY.md
+          test -f CONTRIBUTING.md
+
+      - name: Validate HTML structure and inline script syntax
+        run: |
+          node -e '
+            const fs = require("fs");
+            const vm = require("vm");
+            const html = fs.readFileSync("iphone-lockscreen-tool.html", "utf8");
+            if (!html.includes("<!DOCTYPE html>") && !html.includes("<!doctype html>")) {
+              throw new Error("Missing DOCTYPE declaration");
+            }
+            const scripts = [...html.matchAll(/<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)<\/script>/gi)];
+            if (scripts.length === 0) {
+              throw new Error("No inline <script> blocks found");
+            }
+            scripts.forEach((m, idx) => {
+              new vm.Script(m[1], { filename: `inline-script-${idx}.js` });
+            });
+            console.log(`Validated ${scripts.length} inline script block(s) successfully.`);
+          '

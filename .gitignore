@@ -1,0 +1,28 @@
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+credentials.json
+
+# OS & Editor Noise
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Build & Temp Artifacts
+dist/
+build/
+coverage/
+*.log
+*.zip
+*.tar.gz
+*.sha256
+release-notes.md
